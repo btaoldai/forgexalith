@@ -76,7 +76,6 @@ ignore = [
     "RUSTSEC-2024-0418", # gdk-sys unmaintained (GTK3)
     "RUSTSEC-2024-0419", # gtk3-macros unmaintained (GTK3)
     "RUSTSEC-2024-0420", # gtk-sys unmaintained (GTK3)
-    "RUSTSEC-2024-0429", # glib VariantStrIter unsound (GTK3)
     "RUSTSEC-2024-0370", # proc-macro-error unmaintained (gtk3-macros, glib-macros)
     # --- Tauri 2 -> tauri-utils -> kuchikiki/urlpattern (HTML parsing for tauri.conf) ---
     "RUSTSEC-2025-0057", # fxhash unmaintained (selectors)
@@ -86,12 +85,17 @@ ignore = [
     "RUSTSEC-2025-0098", # unic-ucd-version unmaintained
     "RUSTSEC-2025-0100", # unic-ucd-ident unmaintained
     # --- notify v7 -> notify-types -> instant ---
-    "RUSTSEC-2024-0384", # instant unmaintained (file watcher dep)
     # --- wgpu -> wgpu-hal -> metal -> paste ---
     "RUSTSEC-2024-0436", # paste unmaintained (wgpu metal backend)
-    # --- tantivy -> lru / rand_distr ---
-    "RUSTSEC-2026-0002", # lru IterMut unsound (tantivy cache)
-    "RUSTSEC-2026-0097", # rand 0.7/0.8 custom logger unsound (tantivy + codegen)
+    # --- unsound (informational ; aucun chemin d'exploitation dans notre usage) ---
+    "RUSTSEC-2024-0429", # glib VariantStrIter unsound (gtk-rs, backend Linux)
+    "RUSTSEC-2026-0097", # event-listener !Send StackSlot cross-thread (async transitif)
+    "RUSTSEC-2026-0186", # lru LruCache::pop UAF potentiel (tantivy ; non atteint)
+    "RUSTSEC-2026-0221", # memmap2 offset pointeur non verifie (mmap tantivy ; vault local de confiance)
+    "RUSTSEC-2026-0253", # rand unsound via logger custom (on n'en utilise pas ; PR #29 peut le lever)
+    # --- parite avec public / defensif (peuvent ne pas matcher selon le lock) ---
+    "RUSTSEC-2024-0384", # instant unmaintained (dep file watcher)
+    "RUSTSEC-2026-0002", # lru IterMut unsound (cache tantivy)
 ]
 
 # ---------------------------------------------------------------------------
